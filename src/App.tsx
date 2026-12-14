@@ -1,16 +1,12 @@
-import { Panel } from "./exercices/A5";
-import { CharCount } from "./exercices/A4";
+import { Header } from "./components/Header";
+import { Feed } from "./components/Feed";
+import { posts } from "./data/seed";
 
 function App() {
   return (
     <main>
-      <h1>Chirpy</h1>
-      <Panel title="À propos">
-        <p>Dev front-end.</p>
-      </Panel>
-      <Panel title="Statistiques">
-        <CharCount text="Bonjour" />
-      </Panel>
+      <Header />
+      <Feed posts={posts} />
     </main>
   );
 }
