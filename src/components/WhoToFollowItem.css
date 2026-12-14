@@ -1,0 +1,16 @@
+.who-to-follow__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.who-to-follow__item div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.who-to-follow__item div div {
+  color: var(--color-muted);
+}

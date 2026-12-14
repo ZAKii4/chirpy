@@ -16,11 +16,20 @@ const bob: User = {
   bio: "Data engineer, café serré.",
 };
 
-export const users: User[] = [alice, bob];
+const chloe: User = {
+  id: "u-3",
+  username: "chloe",
+  displayName: "Chloé Nguyen",
+  avatarUrl: "",
+  bio: "Designeuse UI, fan de grilles CSS.",
+};
+
+export const users: User[] = [alice, bob, chloe];
 
 export const posts: Post[] = [
   {
     id: "p-1",
+    kind: "text",
     author: alice,
     content: "Premier post sur Chirpy !",
     createdAt: "2026-12-14T08:30:00Z",
@@ -29,11 +38,42 @@ export const posts: Post[] = [
   },
   {
     id: "p-2",
+    kind: "text",
     author: bob,
     content: "JSX, c'est juste du JavaScript.",
     createdAt: "2026-12-14T09:10:00Z",
     likes: 7,
     comments: 0,
   },
-  // TODO : 3 posts de plus
+  {
+    id: "p-3",
+    kind: "image",
+    author: chloe,
+    content: "Nouvelle palette pour Chirpy.",
+    imageUrl: "/images/palette.svg",
+    imageAlt: "Quatre bandes de couleur, du violet à l'orange",
+    createdAt: "2026-12-13T17:45:00Z",
+    likes: 18,
+    comments: 5,
+  },
+  {
+    id: "p-4",
+    kind: "text",
+    author: alice,
+    content: "Un composant, une responsabilité.",
+    createdAt: "2026-12-11T12:00:00Z",
+    likes: 23,
+    comments: 2,
+  },
+  {
+    id: "p-5",
+    kind: "image",
+    author: bob,
+    content: "Vue depuis le bureau ce matin.",
+    imageUrl: "/images/montagnes.svg",
+    imageAlt: "Dessin de montagnes sous un soleil levant",
+    createdAt: "2026-12-07T07:20:00Z",
+    likes: 31,
+    comments: 4,
+  },
 ];

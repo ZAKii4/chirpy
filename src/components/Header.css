@@ -1,0 +1,11 @@
+.header {
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.header h1 {
+  font-size: 1.8rem;
+  line-height: 1.2;
+}

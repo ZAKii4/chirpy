@@ -1,13 +1,14 @@
+import { Layout } from "./components/Layout";
 import { Header } from "./components/Header";
 import { Feed } from "./components/Feed";
-import { posts } from "./data/seed";
+import { WhoToFollow } from "./components/WhoToFollow";
+import { posts, users } from "./data/seed";
 
 function App() {
   return (
-    <main>
-      <Header />
+    <Layout header={<Header />} sidebar={<WhoToFollow users={users} />}>
       <Feed posts={posts} />
-    </main>
+    </Layout>
   );
 }
 

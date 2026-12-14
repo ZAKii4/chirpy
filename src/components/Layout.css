@@ -1,0 +1,27 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-areas:
+    "header header"
+    "main sidebar";
+  gap: 24px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px;
+  align-items: start;
+}
+
+.layout__header { grid-area: header; }
+.layout__main { grid-area: main; }
+.layout__sidebar { grid-area: sidebar; }
+
+/* Petit écran : une seule colonne */
+@media (max-width: 700px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "header"
+      "main"
+      "sidebar";
+  }
+}

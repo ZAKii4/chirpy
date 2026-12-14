@@ -6,7 +6,8 @@ export interface User {
   bio: string;
 }
 
-export interface Post {
+// Champs communs à tous les posts
+interface BasePost {
   id: string;
   author: User;
   content: string;
@@ -14,3 +15,16 @@ export interface Post {
   likes: number;
   comments: number;
 }
+
+export interface TextPost extends BasePost {
+  kind: "text";
+}
+
+export interface ImagePost extends BasePost {
+  kind: "image";
+  imageUrl: string;
+  imageAlt: string;
+}
+
+// Union discriminée : le champ `kind` indique de quel type de post il s'agit
+export type Post = TextPost | ImagePost;

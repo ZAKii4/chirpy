@@ -1,0 +1,11 @@
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.post-header div span,
+.post-header time {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
