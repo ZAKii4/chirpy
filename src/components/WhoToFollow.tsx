@@ -4,15 +4,22 @@ import "./WhoToFollow.css";
 
 interface WhoToFollowProps {
   users: User[];
+  followingIds: string[];
+  onToggleFollow: (userId: string) => void;
 }
 
-export function WhoToFollow({ users }: WhoToFollowProps) {
+export function WhoToFollow({ users, followingIds, onToggleFollow }: WhoToFollowProps) {
   return (
     <section className="suggestions" aria-labelledby="suggestions-title">
       <h2 id="suggestions-title" className="suggestions__title">Qui suivre</h2>
       <ul className="suggestions__list">
         {users.map((user) => (
-          <WhoToFollowItem key={user.id} user={user} />
+          <WhoToFollowItem
+            key={user.id}
+            user={user}
+            following={followingIds.includes(user.id)}
+            onToggleFollow={() => onToggleFollow(user.id)}
+          />
         ))}
       </ul>
     </section>

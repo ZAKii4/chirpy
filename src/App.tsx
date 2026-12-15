@@ -14,9 +14,13 @@ function App() {
   const [posts, setPosts] = useState<Post[]>(initialPosts);
   const [query, setQuery] = useState("");
   const [sortMode, setSortMode] = useState<SortMode>("recent");
+  // Identifiants des comptes suivis : lu par le Header, modifié par les suggestions
+  const [followingIds, setFollowingIds] = useState<string[]>([]);
 
   // Valeur dérivée : la liste affichée est calculée, jamais stockée
   const visiblePosts = sortPosts(filterPosts(posts, query), sortMode);
+  // On ne se propose pas de se suivre soi-même
+  const suggestions = users.filter((u) => u.id !== currentUser.id);
 
   function toggleLike(postId: string) {
     setPosts((prev) =>
@@ -25,6 +29,12 @@ function App() {
           ? { ...p, likedByMe: !p.likedByMe, likes: p.likes + (p.likedByMe ? -1 : 1) }
           : p,
       ),
+    );
+  }
+
+  function toggleFollow(userId: string) {
+    setFollowingIds((prev) =>
+      prev.includes(userId) ? prev.filter((id) => id !== userId) : [...prev, userId],
     );
   }
 
@@ -43,7 +53,16 @@ function App() {
   }
 
   return (
-    <Layout header={<Header />} sidebar={<WhoToFollow users={users} />}>
+    <Layout
+      header={<Header followingCount={followingIds.length} />}
+      sidebar={
+        <WhoToFollow
+          users={suggestions}
+          followingIds={followingIds}
+          onToggleFollow={toggleFollow}
+        />
+      }
+    >
       <NewPostForm onCreate={handleCreate} />
       <FeedToolbar
         query={query}
