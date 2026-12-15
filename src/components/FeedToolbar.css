@@ -14,3 +14,35 @@
   border-radius: var(--radius-pill);
   background: var(--c-surface);
 }
+
+/* Boutons bascule « Récents / Populaires » */
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-pill);
+  background: var(--c-surface);
+}
+
+.segmented__btn {
+  padding: 6px var(--space-4);
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--c-text-muted);
+  font-size: 14px;
+  cursor: pointer;
+  transition:
+    background-color var(--duration) var(--ease),
+    color var(--duration) var(--ease);
+}
+
+.segmented__btn:hover {
+  color: var(--c-primary);
+}
+
+.segmented__btn[aria-pressed="true"] {
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+  font-weight: 500;
+}

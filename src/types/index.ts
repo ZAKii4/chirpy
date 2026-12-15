@@ -29,3 +29,6 @@ export interface ImagePost extends BasePost {
 
 // Union discriminée : le champ `kind` indique de quel type de post il s'agit
 export type Post = TextPost | ImagePost;
+
+
+export type SortMode = "recent" | "popular";
