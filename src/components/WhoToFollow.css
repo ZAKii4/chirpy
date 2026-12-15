@@ -1,20 +1,50 @@
-.who-to-follow {
-  padding: 16px;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+.suggestions {
+  padding: var(--space-4) var(--space-5);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
 }
 
-.who-to-follow h2 {
-  font-size: 1.1rem;
-  margin-bottom: 12px;
+.suggestions__title {
+  margin-bottom: var(--space-2);
+  font-size: 16px;
+  font-weight: 600;
 }
 
-.who-to-follow ul {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.suggestions__list {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* --- UserRow --- */
+.user-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+}
+
+.user-row__meta {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.user-row__name,
+.user-row__handle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-row__name {
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.user-row__handle {
+  font-size: 14px;
+  color: var(--c-text-muted);
 }

@@ -7,11 +7,17 @@ interface FeedProps {
 }
 
 export function Feed({ posts }: FeedProps) {
-    if (posts.length === 0) {
-       return <p className="feed--empty">Aucun post pour l'instant</p>;
-    }
+  if (posts.length === 0) {
+    return (
+      <div className="feed-empty">
+        <p className="feed-empty__title">Aucun post pour l'instant</p>
+        <p>Les nouveaux posts apparaîtront ici.</p>
+      </div>
+    );
+  }
+
   return (
-    <section className="feed">
+    <section className="feed" aria-label="Fil d'actualité">
       {posts.map((post) => (
         <PostCard key={post.id} post={post} />
       ))}

@@ -10,7 +10,7 @@ export function ImagePostBody({ content, imageUrl, imageAlt }: ImagePostBodyProp
   return (
     <>
       <PostBody content={content} />
-      <img className="post-image" src={imageUrl} alt={imageAlt} />
+      <img className="post-card__image" src={imageUrl} alt={imageAlt} />
     </>
   );
 }

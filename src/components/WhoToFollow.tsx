@@ -8,9 +8,9 @@ interface WhoToFollowProps {
 
 export function WhoToFollow({ users }: WhoToFollowProps) {
   return (
-    <section className="who-to-follow">
-      <h2>Qui suivre</h2>
-      <ul>
+    <section className="suggestions" aria-labelledby="suggestions-title">
+      <h2 id="suggestions-title" className="suggestions__title">Qui suivre</h2>
+      <ul className="suggestions__list">
         {users.map((user) => (
           <WhoToFollowItem key={user.id} user={user} />
         ))}

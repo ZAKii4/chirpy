@@ -1,6 +1,5 @@
 import type { User } from "../types";
 import { Avatar } from "./Avatar";
-import "./WhoToFollowItem.css";
 
 interface WhoToFollowItemProps {
   user: User;
@@ -8,13 +7,15 @@ interface WhoToFollowItemProps {
 
 export function WhoToFollowItem({ user }: WhoToFollowItemProps) {
   return (
-    <li className="who-to-follow__item">
+    <li className="user-row">
       <Avatar user={user} size={40} />
-      <div>
-        <strong>{user.displayName}</strong>
-        <div>@{user.username}</div>
+      <div className="user-row__meta">
+        <span className="user-row__name">{user.displayName}</span>
+        <span className="user-row__handle">@{user.username}</span>
       </div>
-      <button type="button">Suivre</button>
+      <button type="button" className="btn btn--outline btn--sm">
+        Suivre
+      </button>
     </li>
   );
 }

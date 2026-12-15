@@ -2,9 +2,12 @@ import "./Header.css";
 
 export function Header() {
   return (
-    <header className="header">
-      <h1>Chirpy</h1>
-      <p>Le réseau qui gazouille en React.</p>
-    </header>
+    <div className="header">
+      <span className="header__logo" aria-hidden="true">C</span>
+      <div>
+        <h1 className="header__title">Chirpy</h1>
+        <p className="header__tagline">Le réseau qui gazouille en React.</p>
+      </div>
+    </div>
   );
 }
