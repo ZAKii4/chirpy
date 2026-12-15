@@ -1,13 +1,44 @@
+import { useState } from "react";
 import { Layout } from "./components/Layout";
 import { Header } from "./components/Header";
+import { NewPostForm } from "./components/NewPostForm";
 import { Feed } from "./components/Feed";
 import { WhoToFollow } from "./components/WhoToFollow";
-import { posts, users } from "./data/seed";
+import { currentUser, posts as initialPosts, users } from "./data/seed";
+import type { Post } from "./types";
 
 function App() {
+  // L'état des posts vit ici : App est l'ancêtre commun du formulaire et du fil
+  const [posts, setPosts] = useState<Post[]>(initialPosts);
+
+  function toggleLike(postId: string) {
+    setPosts((prev) =>
+      prev.map((p) =>
+        p.id === postId
+          ? { ...p, likedByMe: !p.likedByMe, likes: p.likes + (p.likedByMe ? -1 : 1) }
+          : p,
+      ),
+    );
+  }
+
+  function handleCreate(content: string) {
+    const newPost: Post = {
+      id: crypto.randomUUID(),
+      kind: "text",
+      author: currentUser,
+      content,
+      createdAt: new Date().toISOString(),
+      likes: 0,
+      comments: 0,
+      likedByMe: false,
+    };
+    setPosts((prev) => [newPost, ...prev]);
+  }
+
   return (
     <Layout header={<Header />} sidebar={<WhoToFollow users={users} />}>
-      <Feed posts={posts} />
+      <NewPostForm onCreate={handleCreate} />
+      <Feed posts={posts} onToggleLike={toggleLike} />
     </Layout>
   );
 }
