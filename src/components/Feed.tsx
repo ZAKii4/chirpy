@@ -5,10 +5,12 @@ import "./Feed.css";
 interface FeedProps {
   posts: Post[];
   query: string;
+  currentUserId: string;
   onToggleLike: (postId: string) => void;
+  onDelete: (postId: string) => void;
 }
 
-export function Feed({ posts, query, onToggleLike }: FeedProps) {
+export function Feed({ posts, query, currentUserId, onToggleLike, onDelete }: FeedProps) {
   const search = query.trim();
 
   if (posts.length === 0) {
@@ -29,7 +31,13 @@ export function Feed({ posts, query, onToggleLike }: FeedProps) {
   return (
     <section className="feed" aria-label="Fil d'actualité">
       {posts.map((post) => (
-        <PostCard key={post.id} post={post} onToggleLike={() => onToggleLike(post.id)} />
+        <PostCard
+          key={post.id}
+          post={post}
+          currentUserId={currentUserId}
+          onToggleLike={() => onToggleLike(post.id)}
+          onDelete={() => onDelete(post.id)}
+        />
       ))}
     </section>
   );

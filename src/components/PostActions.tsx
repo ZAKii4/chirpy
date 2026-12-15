@@ -6,9 +6,10 @@ interface PostActionsProps {
   comments: number;
   liked: boolean;
   onToggleLike: () => void;
+  onDelete?: () => void; // absent = pas de bouton Supprimer
 }
 
-export function PostActions({ likes, comments, liked, onToggleLike }: PostActionsProps) {
+export function PostActions({ likes, comments, liked, onToggleLike, onDelete }: PostActionsProps) {
   return (
     <div className="post-actions">
       <button
@@ -25,6 +26,11 @@ export function PostActions({ likes, comments, liked, onToggleLike }: PostAction
         <CommentIcon />
         <span>{comments}</span>
       </button>
+      {onDelete && (
+        <button type="button" className="btn btn--ghost btn--sm post-actions__delete" onClick={onDelete}>
+          Supprimer
+        </button>
+      )}
     </div>
   );
 }

@@ -41,3 +41,8 @@
     transform: scale(1.25);
   }
 }
+
+/* Bouton Supprimer : poussé à droite de la barre d'actions */
+.post-actions__delete {
+  margin-left: auto;
+}

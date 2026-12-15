@@ -32,6 +32,10 @@ function App() {
     );
   }
 
+  function deletePost(postId: string) {
+    setPosts((prev) => prev.filter((p) => p.id !== postId));
+  }
+
   function toggleFollow(userId: string) {
     setFollowingIds((prev) =>
       prev.includes(userId) ? prev.filter((id) => id !== userId) : [...prev, userId],
@@ -70,7 +74,13 @@ function App() {
         sortMode={sortMode}
         onSortChange={setSortMode}
       />
-      <Feed posts={visiblePosts} query={query} onToggleLike={toggleLike} />
+      <Feed
+        posts={visiblePosts}
+        query={query}
+        currentUserId={currentUser.id}
+        onToggleLike={toggleLike}
+        onDelete={deletePost}
+      />
     </Layout>
   );
 }
