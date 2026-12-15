@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { ChangeEvent, FormEvent } from "react";
+import type { ChangeEvent, FormEvent, KeyboardEvent } from "react";
 import { MAX_POST_LENGTH, PostSchema } from "../schemas/post";
 import "./NewPostForm.css";
 
@@ -25,8 +25,8 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
     setError(null); // l'utilisateur recommence à taper
   }
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
+  // Logique de publication partagée par le bouton et le raccourci clavier
+  function submit() {
     const res = PostSchema.safeParse({ content });
     if (!res.success) {
       setError(res.error.issues[0].message);
@@ -35,6 +35,19 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
     onCreate(res.data.content);
     setContent("");
     setError(null);
+  }
+
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    submit();
+  }
+
+  // Ctrl + Entrée (Cmd + Entrée sur Mac) publie ; Entrée seul va à la ligne
+  function handleKeyDown(e: KeyboardEvent<HTMLTextAreaElement>) {
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+      submit();
+    }
   }
 
   return (
@@ -47,6 +60,7 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
         rows={3}
         value={content}
         onChange={handleChange}
+        onKeyDown={handleKeyDown}
         aria-invalid={error !== null}
       />
       {error !== null && (
