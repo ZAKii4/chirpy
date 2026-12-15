@@ -14,6 +14,7 @@ interface BasePost {
   createdAt: string; // date ISO
   likes: number;
   comments: number;
+  likedByMe: boolean;
 }
 
 export interface TextPost extends BasePost {

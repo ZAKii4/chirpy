@@ -26,6 +26,9 @@ const chloe: User = {
 
 export const users: User[] = [alice, bob, chloe];
 
+// Utilisateur connecté (en dur jusqu'au jour 4)
+export const currentUser: User = alice;
+
 export const posts: Post[] = [
   {
     id: "p-1",
@@ -35,6 +38,7 @@ export const posts: Post[] = [
     createdAt: "2026-12-14T08:30:00Z",
     likes: 42,
     comments: 3,
+    likedByMe: true,
   },
   {
     id: "p-2",
@@ -44,6 +48,7 @@ export const posts: Post[] = [
     createdAt: "2026-12-14T09:10:00Z",
     likes: 7,
     comments: 0,
+    likedByMe: false,
   },
   {
     id: "p-3",
@@ -55,6 +60,7 @@ export const posts: Post[] = [
     createdAt: "2026-12-13T17:45:00Z",
     likes: 18,
     comments: 5,
+    likedByMe: true,
   },
   {
     id: "p-4",
@@ -64,6 +70,7 @@ export const posts: Post[] = [
     createdAt: "2026-12-11T12:00:00Z",
     likes: 23,
     comments: 2,
+    likedByMe: false,
   },
   {
     id: "p-5",
@@ -75,5 +82,6 @@ export const posts: Post[] = [
     createdAt: "2026-12-07T07:20:00Z",
     likes: 31,
     comments: 4,
+    likedByMe: false,
   },
 ];
