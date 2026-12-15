@@ -24,10 +24,6 @@
   border-color: var(--c-error);
 }
 
-.post-form__error {
-  font-size: 14px;
-  color: var(--c-error);
-}
 
 .post-form__footer {
   display: flex;
