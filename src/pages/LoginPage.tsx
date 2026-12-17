@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { Link, useLocation, useNavigate } from "react-router";
+import { Link, Navigate, useLocation, useNavigate } from "react-router";
 import type { Location } from "react-router";
 import { Field } from "../components/Field";
 import { Header } from "../components/Header";
@@ -9,7 +9,7 @@ import { useAuth } from "../context/AuthContext";
 import "./AuthForm.css";
 
 export function LoginPage() {
-  const { login } = useAuth();
+  const { status, login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const from = (location.state as { from?: Location } | null)?.from?.pathname ?? "/feed";
@@ -31,6 +31,18 @@ export function LoginPage() {
     } finally {
       setPending(false);
     }
+  }
+
+  if (status === "loading") {
+    return (
+      <Layout header={<Header />}>
+        <p className="feed-status" aria-live="polite">Vérification de la session…</p>
+      </Layout>
+    );
+  }
+
+  if (status === "authed") {
+    return <Navigate to={from} replace />;
   }
 
   return (

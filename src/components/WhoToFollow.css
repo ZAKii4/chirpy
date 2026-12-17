@@ -53,6 +53,13 @@
 .user-row__name {
   font-weight: 500;
   font-size: 15px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.user-row__name:hover {
+  color: var(--c-primary);
+  text-decoration: underline;
 }
 
 .user-row__handle {

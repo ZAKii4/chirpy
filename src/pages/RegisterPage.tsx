@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, Navigate, useNavigate } from "react-router";
 import { Field } from "../components/Field";
 import { Header } from "../components/Header";
 import { Layout } from "../components/Layout";
@@ -12,7 +12,7 @@ import "./AuthForm.css";
 type FieldErrors = Partial<Record<keyof RegisterInput, string>>;
 
 export function RegisterPage() {
-  const { register } = useAuth();
+  const { status, register } = useAuth();
   const navigate = useNavigate();
 
   const [username, setUsername] = useState("");
@@ -61,6 +61,18 @@ export function RegisterPage() {
     } finally {
       setPending(false);
     }
+  }
+
+  if (status === "loading") {
+    return (
+      <Layout header={<Header />}>
+        <p className="feed-status" aria-live="polite">Vérification de la session…</p>
+      </Layout>
+    );
+  }
+
+  if (status === "authed") {
+    return <Navigate to="/feed" replace />;
   }
 
   return (
