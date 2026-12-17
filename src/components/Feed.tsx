@@ -5,12 +5,10 @@ import "./Feed.css";
 interface FeedProps {
   posts: Post[];
   query: string;
-  currentUserId: string;
-  onToggleLike: (postId: string) => void;
-  onDelete: (postId: string) => void;
+  currentUserId: string | undefined;
 }
 
-export function Feed({ posts, query, currentUserId, onToggleLike, onDelete }: FeedProps) {
+export function Feed({ posts, query, currentUserId }: FeedProps) {
   const search = query.trim();
 
   if (posts.length === 0) {
@@ -34,9 +32,7 @@ export function Feed({ posts, query, currentUserId, onToggleLike, onDelete }: Fe
         <PostCard
           key={post.id}
           post={post}
-          currentUserId={currentUserId}
-          onToggleLike={() => onToggleLike(post.id)}
-          onDelete={() => onDelete(post.id)}
+          isMine={post.author.id === currentUserId}
         />
       ))}
     </section>

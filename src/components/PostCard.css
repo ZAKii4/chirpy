@@ -59,3 +59,13 @@
   height: auto;
   border-radius: var(--radius-md);
 }
+
+/* --- État occupé et erreur serveur par carte --- */
+.post-card[aria-busy="true"] {
+  opacity: 0.6;
+}
+
+.post-card__error {
+  font-size: 14px;
+  color: var(--c-error);
+}

@@ -6,16 +6,16 @@ import { Feed } from "./components/Feed";
 import { FeedToolbar } from "./components/FeedToolbar";
 import { WhoToFollow } from "./components/WhoToFollow";
 import { usePosts } from "./hooks/usePosts";
+import { useMe } from "./hooks/useMe";
 import { useCreatePost } from "./hooks/useCreatePost";
-import { useToggleLike } from "./hooks/useToggleLike";
 import { filterPosts, sortPosts } from "./utils/feed";
 import type { SortMode, User } from "./types";
 
 function App() {
   // Données du serveur : gérées par le cache TanStack Query, jamais dans un useState
   const { data: posts = [], isPending, error, refetch } = usePosts();
+  const { data: me, error: meError } = useMe();
   const createPost = useCreatePost();
-  const toggleLike = useToggleLike();
 
   // États d'interface purement locaux
   const [query, setQuery] = useState("");
@@ -27,7 +27,7 @@ function App() {
 
   const authors = new Map<string, User>();
   for (const post of posts) {
-    if (post.author.username !== "alice") {
+    if (post.author.id !== me?.id) {
       authors.set(post.author.id, post.author);
     }
   }
@@ -50,6 +50,11 @@ function App() {
         />
       }
     >
+      {meError && !isPending && !error && (
+        <p className="feed-status feed-status--error" role="alert">
+          Token de développement invalide ({meError.message}). Régénérez VITE_DEV_TOKEN et relancez npm run dev.
+        </p>
+      )}
       <NewPostForm
         onCreate={(content) => createPost.mutateAsync(content)}
         pending={createPost.isPending}
@@ -75,9 +80,7 @@ function App() {
           <Feed
             posts={visiblePosts}
             query={query}
-            currentUserId=""
-            onToggleLike={(postId) => toggleLike.mutate(postId)}
-            onDelete={() => {}}
+            currentUserId={me?.id}
           />
         </>
       )}
