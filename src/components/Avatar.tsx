@@ -1,6 +1,4 @@
-// src/components/Avatar.tsx
 import type { User } from "../types";
-import "./Avatar.css";
 import "./Avatar.css";
 
 interface AvatarProps {
@@ -9,10 +7,6 @@ interface AvatarProps {
 }
 
 export function Avatar({ user, size = 48 }: AvatarProps) {
-  if (user.avatarUrl) {
-    return <img className="avatar" src={user.avatarUrl} alt="" width={size} height={size} />;
-  }
-
   const initials = user.displayName
     .split(" ")
     .map((word) => word[0])
