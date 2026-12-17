@@ -69,3 +69,29 @@
   font-size: 14px;
   color: var(--c-error);
 }
+
+/* --- Mode édition local à la carte (E2) --- */
+.post-edit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.post-edit__input {
+  width: 100%;
+  padding: var(--space-3);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-md);
+  background: var(--c-bg);
+  resize: vertical;
+}
+
+.post-edit__input[aria-invalid="true"] {
+  border-color: var(--c-error);
+}
+
+.post-edit__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}

@@ -1,4 +1,4 @@
-import { HeartIcon, TrashIcon } from "./icons";
+import { EditIcon, HeartIcon, TrashIcon } from "./icons";
 import "./PostActions.css";
 
 interface PostActionsProps {
@@ -6,6 +6,7 @@ interface PostActionsProps {
   liked: boolean;
   busy?: boolean;
   onToggleLike: () => void;
+  onEdit?: () => void; // absent = pas de bouton Modifier
   onDelete?: () => void; // absent = pas de bouton Supprimer
 }
 
@@ -14,6 +15,7 @@ export function PostActions({
   liked,
   busy = false,
   onToggleLike,
+  onEdit,
   onDelete,
 }: PostActionsProps) {
   return (
@@ -29,17 +31,30 @@ export function PostActions({
         <HeartIcon />
         <span>{likes}</span>
       </button>
-      {onDelete && (
+      {(onEdit || onDelete) && (
         <span className="post-actions__owner">
-          <button
-            type="button"
-            className="post-actions__btn post-actions__btn--danger"
-            disabled={busy}
-            onClick={onDelete}
-          >
-            <TrashIcon size={16} />
-            <span>Supprimer</span>
-          </button>
+          {onEdit && (
+            <button
+              type="button"
+              className="post-actions__btn"
+              disabled={busy}
+              onClick={onEdit}
+            >
+              <EditIcon size={16} />
+              <span>Modifier</span>
+            </button>
+          )}
+          {onDelete && (
+            <button
+              type="button"
+              className="post-actions__btn post-actions__btn--danger"
+              disabled={busy}
+              onClick={onDelete}
+            >
+              <TrashIcon size={16} />
+              <span>Supprimer</span>
+            </button>
+          )}
         </span>
       )}
     </div>
