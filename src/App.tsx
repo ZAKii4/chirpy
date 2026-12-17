@@ -23,7 +23,7 @@ function App() {
   const [followingIds, setFollowingIds] = useState<string[]>([]);
 
   // Valeurs dérivées : recalculées à chaque rendu, jamais stockées
-  const visiblePosts = sortPosts(filterPosts(posts, query), sortMode);
+  const visiblePosts = sortPosts(filterPosts(posts, query, sortMode), sortMode);
 
   const authors = new Map<string, User>();
   for (const post of posts) {
@@ -80,6 +80,7 @@ function App() {
           <Feed
             posts={visiblePosts}
             query={query}
+            sortMode={sortMode}
             currentUserId={me?.id}
           />
         </>

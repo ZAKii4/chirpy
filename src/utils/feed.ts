@@ -1,11 +1,13 @@
 import type { Post, SortMode } from "../types";
 
-// Fonction pure : garde les posts dont le texte contient la recherche
-// (sans tenir compte de la casse ni des espaces autour).
-export function filterPosts(posts: Post[], query: string): Post[] {
+// Fonction pure : garde les posts correspondant à la recherche et au filtre Favoris.
+export function filterPosts(posts: Post[], query: string, mode: SortMode = "recent"): Post[] {
   const q = query.trim().toLowerCase();
-  if (q === "") return posts;
-  return posts.filter((p) => p.content.toLowerCase().includes(q));
+  return posts.filter((p) => {
+    if (mode === "favorites" && !p.favoritedByMe) return false;
+    if (q !== "" && !p.content.toLowerCase().includes(q)) return false;
+    return true;
+  });
 }
 
 // Tri sans muter le tableau reçu : toSorted() renvoie une copie triée.

@@ -16,4 +16,4 @@ export interface Post {
   favoritedByMe: boolean;
 }
 
-export type SortMode = "recent" | "popular";
+export type SortMode = "recent" | "popular" | "favorites";

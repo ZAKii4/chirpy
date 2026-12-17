@@ -1,11 +1,13 @@
-import { EditIcon, HeartIcon, TrashIcon } from "./icons";
+import { BookmarkIcon, EditIcon, HeartIcon, TrashIcon } from "./icons";
 import "./PostActions.css";
 
 interface PostActionsProps {
   likes: number;
   liked: boolean;
+  favorited: boolean;
   busy?: boolean;
   onToggleLike: () => void;
+  onToggleFavorite: () => void;
   onEdit?: () => void; // absent = pas de bouton Modifier
   onDelete?: () => void; // absent = pas de bouton Supprimer
 }
@@ -13,8 +15,10 @@ interface PostActionsProps {
 export function PostActions({
   likes,
   liked,
+  favorited,
   busy = false,
   onToggleLike,
+  onToggleFavorite,
   onEdit,
   onDelete,
 }: PostActionsProps) {
@@ -30,6 +34,16 @@ export function PostActions({
       >
         <HeartIcon />
         <span>{likes}</span>
+      </button>
+      <button
+        type="button"
+        className="post-actions__btn"
+        aria-label="Mettre en favori"
+        aria-pressed={favorited}
+        disabled={busy}
+        onClick={onToggleFavorite}
+      >
+        <BookmarkIcon />
       </button>
       {(onEdit || onDelete) && (
         <span className="post-actions__owner">

@@ -11,6 +11,7 @@ interface FeedToolbarProps {
 const SORT_OPTIONS: { mode: SortMode; label: string }[] = [
   { mode: "recent", label: "Récents" },
   { mode: "popular", label: "Populaires" },
+  { mode: "favorites", label: "Favoris" },
 ];
 
 export function FeedToolbar({ query, onQueryChange, sortMode, onSortChange }: FeedToolbarProps) {
@@ -25,7 +26,7 @@ export function FeedToolbar({ query, onQueryChange, sortMode, onSortChange }: Fe
         value={query}
         onChange={(e) => onQueryChange(e.target.value)}
       />
-      <div className="segmented" role="group" aria-label="Trier le fil">
+      <div className="segmented" role="group" aria-label="Trier et filtrer le fil">
         {SORT_OPTIONS.map(({ mode, label }) => (
           <button
             key={mode}

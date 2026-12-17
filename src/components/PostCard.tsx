@@ -3,6 +3,7 @@ import type { FormEvent } from "react";
 import type { Post } from "../types";
 import { MAX_POST_LENGTH, PostSchema } from "../schemas/post";
 import { useToggleLike } from "../hooks/useToggleLike";
+import { useToggleFavorite } from "../hooks/useToggleFavorite";
 import { useDeletePost } from "../hooks/useDeletePost";
 import { useEditPost } from "../hooks/useEditPost";
 import { Field } from "./Field";
@@ -19,6 +20,7 @@ interface PostCardProps {
 // Chaque carte porte ses propres mutations et son propre état d'édition
 export function PostCard({ post, isMine }: PostCardProps) {
   const toggleLike = useToggleLike();
+  const toggleFavorite = useToggleFavorite();
   const deletePost = useDeletePost();
   const editPost = useEditPost();
 
@@ -52,7 +54,8 @@ export function PostCard({ post, isMine }: PostCardProps) {
     );
   }
 
-  const serverError = deletePost.error ?? toggleLike.error ?? null;
+  const serverError =
+    deletePost.error ?? toggleLike.error ?? toggleFavorite.error ?? null;
   const editError = validationError ?? editPost.error?.message ?? null;
   const editId = `edit-post-${post.id}`;
 
@@ -114,8 +117,10 @@ export function PostCard({ post, isMine }: PostCardProps) {
         <PostActions
           likes={post.likes}
           liked={post.likedByMe}
-          busy={toggleLike.isPending || deletePost.isPending}
+          favorited={post.favoritedByMe}
+          busy={toggleLike.isPending || toggleFavorite.isPending || deletePost.isPending}
           onToggleLike={() => toggleLike.mutate(post.id)}
+          onToggleFavorite={() => toggleFavorite.mutate(post.id)}
           onEdit={isMine ? startEdit : undefined}
           onDelete={isMine ? () => deletePost.mutate(post.id) : undefined}
         />
