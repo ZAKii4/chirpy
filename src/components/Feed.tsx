@@ -1,4 +1,5 @@
 import type { Post, SortMode } from "../types";
+import { BookmarkIcon, SearchIcon, SparklesIcon } from "./icons";
 import { PostCard } from "./PostCard";
 import "./Feed.css";
 
@@ -15,17 +16,29 @@ export function Feed({ posts, query, sortMode, currentUserId }: FeedProps) {
   if (posts.length === 0) {
     return (
       <div className="feed-empty">
+        <span className="feed-empty__icon" aria-hidden="true">
+          {search !== "" ? (
+            <SearchIcon size={22} />
+          ) : sortMode === "favorites" ? (
+            <BookmarkIcon size={22} />
+          ) : (
+            <SparklesIcon size={22} />
+          )}
+        </span>
         {search !== "" ? (
-          <p className="feed-empty__title">Aucun post ne contient « {search} »</p>
+          <>
+            <p className="feed-empty__title">Aucun post ne contient « {search} »</p>
+            <p className="feed-empty__subtitle">Essayez avec un autre mot-clé ou effacez le filtre.</p>
+          </>
         ) : sortMode === "favorites" ? (
           <>
             <p className="feed-empty__title">Aucun favori pour l'instant</p>
-            <p>Ajoutez un post à vos favoris pour le retrouver ici.</p>
+            <p className="feed-empty__subtitle">Cliquez sur « Favori » sous un post pour le retrouver ici.</p>
           </>
         ) : (
           <>
             <p className="feed-empty__title">Aucun post pour l'instant</p>
-            <p>Les nouveaux posts apparaîtront ici.</p>
+            <p className="feed-empty__subtitle">Les nouveaux posts apparaîtront ici dès leur publication.</p>
           </>
         )}
       </div>

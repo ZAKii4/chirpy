@@ -1,30 +1,45 @@
 .post-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
-  margin-left: calc(-1 * var(--space-3)); /* aligne l'icône sur le texte du post */
+  gap: 6px;
+  padding-top: var(--space-2);
+  border-top: 1px solid color-mix(in srgb, var(--c-border) 65%, transparent);
+  margin-left: -8px;
 }
 
 .post-actions__btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px var(--space-3);
+  padding: 6px 12px;
   border: none;
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--c-text-muted);
-  font-size: 14px;
-  font-variant-numeric: tabular-nums; /* le compteur ne « saute » pas en changeant */
+  font-size: 13.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   cursor: pointer;
   transition:
     background-color var(--duration) var(--ease),
-    color var(--duration) var(--ease);
+    color var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
 }
 
 .post-actions__btn:hover:not(:disabled) {
+  background: var(--c-bg-subtle);
+  color: var(--c-text);
+}
+
+.post-actions__btn--like:hover:not(:disabled) {
   background: var(--c-primary-soft);
   color: var(--c-primary);
+}
+
+.post-actions__btn--favorite:hover:not(:disabled) {
+  background: var(--c-amber-soft);
+  color: var(--c-amber);
 }
 
 .post-actions__btn:disabled {
@@ -32,9 +47,16 @@
   cursor: progress;
 }
 
-/* Bouton bascule actif (like, favori) */
-.post-actions__btn[aria-pressed="true"] {
+/* Bouton like actif */
+.post-actions__btn--like[aria-pressed="true"] {
   color: var(--c-primary);
+  background: color-mix(in srgb, var(--c-primary-soft) 75%, transparent);
+}
+
+/* Bouton favori actif */
+.post-actions__btn--favorite[aria-pressed="true"] {
+  color: var(--c-amber);
+  background: color-mix(in srgb, var(--c-amber-soft) 75%, transparent);
 }
 
 .post-actions__btn[aria-pressed="true"] svg {
@@ -44,19 +66,19 @@
 
 @keyframes like-pop {
   50% {
-    transform: scale(1.25);
+    transform: scale(1.26);
   }
 }
 
-/* Actions réservées à l'auteur du post, poussées à droite */
+/* Actions réservées à l'auteur du post */
 .post-actions__owner {
   display: flex;
   align-items: center;
-  gap: var(--space-1);
+  gap: 4px;
   margin-left: auto;
 }
 
 .post-actions__btn--danger:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--c-error) 12%, transparent);
+  background: var(--c-error-soft);
   color: var(--c-error);
 }

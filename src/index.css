@@ -1,35 +1,47 @@
 /* =========================================================
-   Chirpy — styles globaux
-   1. Tokens (couleurs, espacements, rayons, ombres)
-   2. Mode sombre
-   3. Base (reset léger, typographie, focus)
+   Chirpy — Design System & styles globaux
+   1. Tokens (couleurs, surfaces, espacements, rayons, ombres)
+   2. Mode sombre automatique
+   3. Base (reset, fond atmosphérique, typographie, focus)
    4. Boutons réutilisables (.btn)
-   5. Utilitaires
-   Les styles propres à un composant vivent à côté de lui
-   (PostCard.css, Layout.css…).
+   5. Utilitaires (.sr-only, animations réduites)
    ========================================================= */
 
 /* 1. Tokens ------------------------------------------------ */
 :root {
   --font: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-  --c-bg: #f4f4f6;
+  --c-bg: #f6f6fa;
+  --c-bg-subtle: #eeeef5;
   --c-surface: #ffffff;
-  --c-text: #323232;
-  --c-text-muted: #6b6a66;
-  --c-border: #e6e6ea;
+  --c-surface-hover: #fcfcfe;
+  --c-text: #1c1c28;
+  --c-text-muted: #686777;
+  --c-border: #e5e5ef;
+  --c-border-strong: #d2d2e2;
 
-  --c-primary: #d83771; /* action principale : poster, liker */
-  --c-primary-hover: #c22e63;
-  --c-primary-soft: #fff0f5;
-  --c-on-primary: #ffffff; /* texte sur fond primaire */
+  --c-primary: #d83771;
+  --c-primary-hover: #be2b60;
+  --c-primary-soft: #fdf0f5;
+  --c-on-primary: #ffffff;
 
-  --c-accent: #454391; /* informations secondaires, initiales */
-  --c-accent-soft: #f0f0fe;
+  --c-accent: #48459a;
+  --c-accent-soft: #eff0fe;
+
+  --c-amber: #d97706;
+  --c-amber-soft: #fef3c7;
 
   --c-warning: #b45309;
-  --c-error: #b3261e;
-  --c-focus: rgba(120, 126, 238, 0.55);
+  --c-error: #c5221f;
+  --c-error-soft: #fce8e6;
+  --c-focus: rgba(108, 114, 235, 0.45);
+
+  --gradient-brand: linear-gradient(135deg, #e03a76 0%, #7b3fa0 52%, #454391 100%);
+  --gradient-brand-soft: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--c-primary) 13%, var(--c-surface)) 0%,
+    color-mix(in srgb, var(--c-accent) 13%, var(--c-surface)) 100%
+  );
 
   --space-1: 4px;
   --space-2: 8px;
@@ -37,17 +49,21 @@
   --space-4: 16px;
   --space-5: 24px;
   --space-6: 32px;
+  --space-7: 44px;
 
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
   --radius-pill: 999px;
 
-  --shadow-sm: 0 1px 2px rgba(50, 50, 50, 0.05), 0 2px 8px rgba(50, 50, 50, 0.06);
-  --shadow-md: 0 4px 16px rgba(50, 50, 50, 0.1);
+  --shadow-xs: 0 1px 2px rgba(24, 24, 48, 0.04);
+  --shadow-sm: 0 1px 3px rgba(24, 24, 48, 0.05), 0 6px 16px rgba(24, 24, 48, 0.04);
+  --shadow-md: 0 4px 12px rgba(24, 24, 48, 0.06), 0 14px 32px rgba(24, 24, 48, 0.07);
+  --shadow-primary: 0 6px 18px color-mix(in srgb, var(--c-primary) 28%, transparent);
 
-  --ease: cubic-bezier(0.4, 0, 0.2, 1);
-  --duration: 160ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration: 180ms;
 
   color-scheme: light dark;
 }
@@ -55,25 +71,34 @@
 /* 2. Mode sombre : suit le réglage du système ------------- */
 @media (prefers-color-scheme: dark) {
   :root {
-    --c-bg: #15151c;
-    --c-surface: #1f1f29;
-    --c-text: #ededf2;
-    --c-text-muted: #a6a6b5;
-    --c-border: #30303d;
+    --c-bg: #111118;
+    --c-bg-subtle: #181823;
+    --c-surface: #1b1b26;
+    --c-surface-hover: #21212f;
+    --c-text: #f1f1f7;
+    --c-text-muted: #9d9db0;
+    --c-border: #2c2c3c;
+    --c-border-strong: #3d3d52;
 
-    --c-primary: #ff5996;
-    --c-primary-hover: #ff7aab;
-    --c-primary-soft: #3a1f2c;
-    --c-on-primary: #1a1a22; /* le rose clair demande un texte foncé */
+    --c-primary: #ff5c99;
+    --c-primary-hover: #ff78ab;
+    --c-primary-soft: #351c29;
+    --c-on-primary: #171219;
 
-    --c-accent: #acb0f5;
-    --c-accent-soft: #2a2950;
+    --c-accent: #b3b7fa;
+    --c-accent-soft: #27264a;
+
+    --c-amber: #fbbf24;
+    --c-amber-soft: #362b12;
 
     --c-warning: #f5a524;
     --c-error: #ff8a80;
+    --c-error-soft: #381d20;
 
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.32), 0 10px 24px rgba(0, 0, 0, 0.24);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.44);
+    --shadow-primary: 0 6px 20px color-mix(in srgb, var(--c-primary) 24%, transparent);
   }
 }
 
@@ -84,13 +109,30 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
+  min-height: 100vh;
   font-family: var(--font);
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: 15.5px;
+  line-height: 1.55;
   color: var(--c-text);
-  background: var(--c-bg);
+  background-color: var(--c-bg);
+  background-image:
+    radial-gradient(
+      760px circle at 12% -6%,
+      color-mix(in srgb, var(--c-primary) 8%, transparent),
+      transparent 65%
+    ),
+    radial-gradient(
+      720px circle at 88% 0%,
+      color-mix(in srgb, var(--c-accent) 9%, transparent),
+      transparent 65%
+    );
+  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -109,7 +151,7 @@ select {
   color: inherit;
 }
 
-/* Un anneau de focus visible au clavier, jamais supprimé */
+/* Anneau de focus visible au clavier */
 :focus-visible {
   outline: 3px solid var(--c-focus);
   outline-offset: 2px;
@@ -124,12 +166,16 @@ select {
   padding: 10px 20px;
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
+  font-size: 14.5px;
   font-weight: 500;
+  text-decoration: none;
   cursor: pointer;
+  user-select: none;
   transition:
     background-color var(--duration) var(--ease),
     border-color var(--duration) var(--ease),
     color var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease),
     transform var(--duration) var(--ease);
 }
 
@@ -138,35 +184,45 @@ select {
 }
 
 .btn:disabled {
-  opacity: 0.5;
+  opacity: 0.48;
   cursor: not-allowed;
+  box-shadow: none;
 }
 
 .btn--primary {
   background: var(--c-primary);
   color: var(--c-on-primary);
+  box-shadow: var(--shadow-primary);
 }
 
 .btn--primary:hover:not(:disabled) {
   background: var(--c-primary-hover);
+  transform: translateY(-1px);
 }
 
 .btn--outline {
-  background: transparent;
-  border-color: var(--c-border);
+  background: var(--c-surface);
+  border-color: var(--c-border-strong);
   color: var(--c-text);
+  box-shadow: var(--shadow-xs);
 }
 
 .btn--outline:hover:not(:disabled) {
   border-color: var(--c-primary);
   color: var(--c-primary);
+  background: var(--c-primary-soft);
 }
 
 /* État actif d'un bouton bascule (ex. « Suivi ») */
 .btn--outline[aria-pressed="true"] {
   background: var(--c-accent-soft);
-  border-color: var(--c-accent);
+  border-color: color-mix(in srgb, var(--c-accent) 45%, var(--c-border));
   color: var(--c-accent);
+  box-shadow: none;
+}
+
+.btn--outline[aria-pressed="true"]:hover:not(:disabled) {
+  border-color: var(--c-accent);
 }
 
 .btn--ghost {
@@ -181,12 +237,10 @@ select {
 
 .btn--sm {
   padding: 6px 14px;
-  font-size: 14px;
+  font-size: 13.5px;
 }
 
 /* 5. Utilitaires ------------------------------------------- */
-
-/* Masqué à l'écran, lu par les lecteurs d'écran (ex. label d'un champ de recherche) */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -199,7 +253,6 @@ select {
   border: 0;
 }
 
-/* Respecte « Réduire les animations » du système */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

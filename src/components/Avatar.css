@@ -3,13 +3,66 @@
   border-radius: 50%;
   object-fit: cover;
   background: var(--c-accent-soft);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24), var(--shadow-xs);
 }
 
 .avatar--initials {
   display: inline-grid;
   place-items: center;
-  color: var(--c-accent);
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.03em;
   user-select: none;
+}
+
+/* Palettes duotones déterministes par utilisateur */
+.avatar--tone-0 {
+  background: linear-gradient(135deg, #fde7f0, #f3d6ff);
+  color: #a92059;
+}
+
+.avatar--tone-1 {
+  background: linear-gradient(135deg, #e4e7ff, #d6f1ff);
+  color: #37388f;
+}
+
+.avatar--tone-2 {
+  background: linear-gradient(135deg, #dff8ee, #d6f0fb);
+  color: #0e6f5c;
+}
+
+.avatar--tone-3 {
+  background: linear-gradient(135deg, #fff1da, #fde2e4);
+  color: #a64b17;
+}
+
+.avatar--tone-4 {
+  background: linear-gradient(135deg, #ede4ff, #ffe4f1);
+  color: #6b2fa3;
+}
+
+@media (prefers-color-scheme: dark) {
+  .avatar--tone-0 {
+    background: linear-gradient(135deg, #471d32, #381e4a);
+    color: #ff9ec3;
+  }
+
+  .avatar--tone-1 {
+    background: linear-gradient(135deg, #232653, #1a374d);
+    color: #b5beff;
+  }
+
+  .avatar--tone-2 {
+    background: linear-gradient(135deg, #163b34, #173545);
+    color: #7ee7ce;
+  }
+
+  .avatar--tone-3 {
+    background: linear-gradient(135deg, #452915, #451e29);
+    color: #ffc288;
+  }
+
+  .avatar--tone-4 {
+    background: linear-gradient(135deg, #32204f, #451e39);
+    color: #d7b3ff;
+  }
 }

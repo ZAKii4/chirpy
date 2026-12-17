@@ -1,15 +1,18 @@
 import { useState } from "react";
-import { Layout } from "../components/Layout";
-import { Header } from "../components/Header";
-import { NewPostForm } from "../components/NewPostForm";
+import { Link } from "react-router";
+import { Avatar } from "../components/Avatar";
 import { Feed } from "../components/Feed";
 import { FeedToolbar } from "../components/FeedToolbar";
+import { Header } from "../components/Header";
+import { Layout } from "../components/Layout";
+import { NewPostForm } from "../components/NewPostForm";
 import { WhoToFollow } from "../components/WhoToFollow";
 import { useAuth } from "../context/AuthContext";
-import { usePosts } from "../hooks/usePosts";
 import { useCreatePost } from "../hooks/useCreatePost";
-import { filterPosts, sortPosts } from "../utils/feed";
+import { usePosts } from "../hooks/usePosts";
 import type { SortMode, User } from "../types";
+import { filterPosts, sortPosts } from "../utils/feed";
+import "./FeedPage.css";
 
 export function FeedPage() {
   const { user: me } = useAuth();
@@ -24,6 +27,8 @@ export function FeedPage() {
 
   // Valeurs dérivées : recalculées à chaque rendu, jamais stockées
   const visiblePosts = sortPosts(filterPosts(posts, query, sortMode), sortMode);
+  const myPostCount = posts.filter((p) => p.author.id === me?.id).length;
+  const myFavoriteCount = posts.filter((p) => p.favoritedByMe).length;
 
   const authors = new Map<string, User>();
   for (const post of posts) {
@@ -43,11 +48,42 @@ export function FeedPage() {
     <Layout
       header={<Header />}
       sidebar={
-        <WhoToFollow
-          users={suggestions}
-          followingIds={followingIds}
-          onToggleFollow={toggleFollow}
-        />
+        <>
+          {me && (
+            <section className="me-card" aria-label="Votre résumé">
+              <div className="me-card__banner" aria-hidden="true" />
+              <div className="me-card__body">
+                <div className="me-card__identity">
+                  <span className="me-card__avatar-ring">
+                    <Avatar user={me} size={50} />
+                  </span>
+                  <div className="me-card__names">
+                    <Link to={`/profile/${me.username}`} className="me-card__name">
+                      {me.displayName}
+                    </Link>
+                    <span className="me-card__handle">@{me.username}</span>
+                  </div>
+                </div>
+                {me.bio !== "" && <p className="me-card__bio">{me.bio}</p>}
+                <div className="me-card__stats">
+                  <div>
+                    <strong>{myPostCount}</strong>
+                    <span>{myPostCount <= 1 ? "Mon post" : "Mes posts"}</span>
+                  </div>
+                  <div>
+                    <strong>{myFavoriteCount}</strong>
+                    <span>{myFavoriteCount <= 1 ? "Favori" : "Favoris"}</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+          )}
+          <WhoToFollow
+            users={suggestions}
+            followingIds={followingIds}
+            onToggleFollow={toggleFollow}
+          />
+        </>
       }
     >
       <NewPostForm

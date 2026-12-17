@@ -26,24 +26,25 @@ export function PostActions({
     <div className="post-actions">
       <button
         type="button"
-        className="post-actions__btn"
+        className="post-actions__btn post-actions__btn--like"
         aria-label={`${likes} j'aime`}
         aria-pressed={liked}
         disabled={busy}
         onClick={onToggleLike}
       >
-        <HeartIcon />
+        <HeartIcon size={18} />
         <span>{likes}</span>
       </button>
       <button
         type="button"
-        className="post-actions__btn"
+        className="post-actions__btn post-actions__btn--favorite"
         aria-label="Mettre en favori"
         aria-pressed={favorited}
         disabled={busy}
         onClick={onToggleFavorite}
       >
-        <BookmarkIcon />
+        <BookmarkIcon size={18} />
+        <span>{favorited ? "Enregistré" : "Favori"}</span>
       </button>
       {(onEdit || onDelete) && (
         <span className="post-actions__owner">
@@ -54,7 +55,7 @@ export function PostActions({
               disabled={busy}
               onClick={onEdit}
             >
-              <EditIcon size={16} />
+              <EditIcon size={15} />
               <span>Modifier</span>
             </button>
           )}
@@ -65,7 +66,7 @@ export function PostActions({
               disabled={busy}
               onClick={onDelete}
             >
-              <TrashIcon size={16} />
+              <TrashIcon size={15} />
               <span>Supprimer</span>
             </button>
           )}

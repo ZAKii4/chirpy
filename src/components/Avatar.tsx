@@ -6,17 +6,29 @@ interface AvatarProps {
   size?: number;
 }
 
-export function Avatar({ user, size = 48 }: AvatarProps) {
+function getToneIndex(seed: string): number {
+  let sum = 0;
+  for (let i = 0; i < seed.length; i += 1) {
+    sum += seed.charCodeAt(i);
+  }
+  return sum % 5;
+}
+
+export function Avatar({ user, size = 46 }: AvatarProps) {
   const initials = user.displayName
-    .split(" ")
-    .map((word) => word[0])
+    .trim()
+    .split(/\s+/)
+    .map((word) => word[0] ?? "")
     .join("")
-    .slice(0, 2);
+    .slice(0, 2)
+    .toUpperCase();
+
+  const tone = getToneIndex(user.username);
 
   return (
     <span
-      className="avatar avatar--initials"
-      style={{ width: size, height: size, fontSize: size * 0.38 }}
+      className={`avatar avatar--initials avatar--tone-${tone}`}
+      style={{ width: size, height: size, fontSize: Math.round(size * 0.37) }}
       aria-hidden="true"
     >
       {initials}

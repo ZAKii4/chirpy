@@ -6,43 +6,101 @@
   margin-bottom: var(--space-4);
 }
 
-.feed-toolbar__search {
-  flex: 1;
-  min-width: 180px;
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--c-border);
-  border-radius: var(--radius-pill);
-  background: var(--c-surface);
+.feed-toolbar__search-wrap {
+  position: relative;
+  flex: 1 1 220px;
+  display: flex;
+  align-items: center;
 }
 
-/* Boutons bascule « Récents / Populaires » */
-.segmented {
+.feed-toolbar__search-icon {
+  position: absolute;
+  left: 14px;
   display: inline-flex;
-  padding: 3px;
+  color: var(--c-text-muted);
+  pointer-events: none;
+}
+
+.feed-toolbar__search {
+  width: 100%;
+  padding: 9px 36px 9px 38px;
   border: 1px solid var(--c-border);
   border-radius: var(--radius-pill);
   background: var(--c-surface);
+  font-size: 14px;
+  box-shadow: var(--shadow-xs);
+  transition:
+    border-color var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
 }
 
-.segmented__btn {
-  padding: 6px var(--space-4);
+.feed-toolbar__search:focus {
+  border-color: var(--c-accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.feed-toolbar__clear {
+  position: absolute;
+  right: 10px;
+  width: 22px;
+  height: 22px;
+  display: inline-grid;
+  place-items: center;
   border: none;
-  border-radius: var(--radius-pill);
-  background: transparent;
+  border-radius: 50%;
+  background: var(--c-bg-subtle);
   color: var(--c-text-muted);
-  font-size: 14px;
+  font-size: 15px;
+  line-height: 1;
   cursor: pointer;
   transition:
     background-color var(--duration) var(--ease),
     color var(--duration) var(--ease);
 }
 
-.segmented__btn:hover {
+.feed-toolbar__clear:hover {
+  background: var(--c-primary-soft);
   color: var(--c-primary);
+}
+
+/* Boutons bascule « Récents / Populaires / Favoris » */
+.segmented {
+  display: inline-flex;
+  padding: 4px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-pill);
+  background: var(--c-surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.segmented__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--c-text-muted);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--duration) var(--ease),
+    color var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+}
+
+.segmented__btn:hover {
+  color: var(--c-text);
 }
 
 .segmented__btn[aria-pressed="true"] {
   background: var(--c-primary-soft);
   color: var(--c-primary);
-  font-weight: 500;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-primary) 22%, transparent);
+}
+
+.segmented__btn[aria-pressed="true"] svg {
+  fill: color-mix(in srgb, currentColor 22%, transparent);
 }

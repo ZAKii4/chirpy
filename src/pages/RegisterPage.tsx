@@ -3,6 +3,7 @@ import type { FormEvent } from "react";
 import { Link, Navigate, useNavigate } from "react-router";
 import { Field } from "../components/Field";
 import { Header } from "../components/Header";
+import { CheckIcon, ChirpyLogoIcon } from "../components/icons";
 import { Layout } from "../components/Layout";
 import { useAuth } from "../context/AuthContext";
 import { RegisterSchema } from "../schemas/auth";
@@ -77,99 +78,135 @@ export function RegisterPage() {
 
   return (
     <Layout header={<Header />}>
-      <section className="auth-card" aria-labelledby="register-title">
-        <div>
-          <h2 id="register-title" className="auth-card__title">Créer un compte</h2>
-          <p className="auth-card__subtitle">Rejoignez Chirpy en quelques secondes.</p>
-        </div>
+      <div className="auth-layout">
+        <aside className="auth-showcase" aria-label="Présentation de Chirpy">
+          <span className="auth-showcase__badge">
+            <ChirpyLogoIcon size={16} />
+            <span>Rejoindre la communauté</span>
+          </span>
 
-        <form className="auth-card__form" onSubmit={handleSubmit} noValidate>
-          {serverError && (
-            <p className="auth-card__error" role="alert">
-              {serverError}
+          <div>
+            <h2 className="auth-showcase__headline">
+              Créez votre profil Chirpy en 30 secondes.
+            </h2>
+            <p className="auth-showcase__lead">
+              Choisissez votre identifiant unique, personnalisez votre nom affiché et commencez immédiatement à échanger avec les autres membres.
             </p>
-          )}
+          </div>
 
-          <Field
-            label="Identifiant"
-            htmlFor="register-username"
-            hint="3 à 20 caractères (lettres, chiffres, _)"
-            error={fieldErrors.username ?? null}
-          >
-            <input
-              id="register-username"
-              type="text"
-              className="auth-card__input"
-              autoComplete="username"
-              value={username}
-              onChange={(e) => {
-                setUsername(e.target.value);
-                clearFieldError("username");
-              }}
-              aria-invalid={Boolean(fieldErrors.username)}
-              aria-describedby={
-                fieldErrors.username ? "register-username-error" : "register-username-hint"
-              }
-            />
-          </Field>
+          <ul className="auth-showcase__features">
+            <li className="auth-showcase__feature">
+              <span className="auth-showcase__check"><CheckIcon size={13} /></span>
+              <span>Identifiant unique @username réservé à votre profil</span>
+            </li>
+            <li className="auth-showcase__feature">
+              <span className="auth-showcase__check"><CheckIcon size={13} /></span>
+              <span>Page profil dédiée avec compteur de posts et likes</span>
+            </li>
+            <li className="auth-showcase__feature">
+              <span className="auth-showcase__check"><CheckIcon size={13} /></span>
+              <span>Connexion automatique dès la création du compte</span>
+            </li>
+          </ul>
+        </aside>
 
-          <Field
-            label="Nom affiché"
-            htmlFor="register-display-name"
-            hint="1 à 40 caractères"
-            error={fieldErrors.displayName ?? null}
-          >
-            <input
-              id="register-display-name"
-              type="text"
-              className="auth-card__input"
-              autoComplete="name"
-              value={displayName}
-              onChange={(e) => {
-                setDisplayName(e.target.value);
-                clearFieldError("displayName");
-              }}
-              aria-invalid={Boolean(fieldErrors.displayName)}
-              aria-describedby={
-                fieldErrors.displayName
-                  ? "register-display-name-error"
-                  : "register-display-name-hint"
-              }
-            />
-          </Field>
+        <section className="auth-card" aria-labelledby="register-title">
+          <div>
+            <h2 id="register-title" className="auth-card__title">Créer un compte</h2>
+            <p className="auth-card__subtitle">Tous les champs sont vérifiés avant l'envoi.</p>
+          </div>
 
-          <Field
-            label="Mot de passe"
-            htmlFor="register-password"
-            hint="Au moins 6 caractères"
-            error={fieldErrors.password ?? null}
-          >
-            <input
-              id="register-password"
-              type="password"
-              className="auth-card__input"
-              autoComplete="new-password"
-              value={password}
-              onChange={(e) => {
-                setPassword(e.target.value);
-                clearFieldError("password");
-              }}
-              aria-invalid={Boolean(fieldErrors.password)}
-              aria-describedby={
-                fieldErrors.password ? "register-password-error" : "register-password-hint"
-              }
-            />
-          </Field>
+          <form className="auth-card__form" onSubmit={handleSubmit} noValidate>
+            {serverError && (
+              <p className="auth-card__error" role="alert">
+                {serverError}
+              </p>
+            )}
 
-          <button type="submit" className="btn btn--primary" disabled={pending}>
-            {pending ? "Inscription…" : "S'inscrire"}
-          </button>
-        </form>
+            <Field
+              label="Identifiant"
+              htmlFor="register-username"
+              hint="3 à 20 caractères (lettres, chiffres, _)"
+              error={fieldErrors.username ?? null}
+            >
+              <input
+                id="register-username"
+                type="text"
+                className="auth-card__input"
+                placeholder="ex. camille_dev"
+                autoComplete="username"
+                value={username}
+                onChange={(e) => {
+                  setUsername(e.target.value);
+                  clearFieldError("username");
+                }}
+                aria-invalid={Boolean(fieldErrors.username)}
+                aria-describedby={
+                  fieldErrors.username ? "register-username-error" : "register-username-hint"
+                }
+              />
+            </Field>
 
-        <p className="auth-card__footer">
-          Déjà un compte ? <Link to="/login">Se connecter</Link>
-        </p>
-      </section>
+            <Field
+              label="Nom affiché"
+              htmlFor="register-display-name"
+              hint="1 à 40 caractères"
+              error={fieldErrors.displayName ?? null}
+            >
+              <input
+                id="register-display-name"
+                type="text"
+                className="auth-card__input"
+                placeholder="ex. Camille Laurent"
+                autoComplete="name"
+                value={displayName}
+                onChange={(e) => {
+                  setDisplayName(e.target.value);
+                  clearFieldError("displayName");
+                }}
+                aria-invalid={Boolean(fieldErrors.displayName)}
+                aria-describedby={
+                  fieldErrors.displayName
+                    ? "register-display-name-error"
+                    : "register-display-name-hint"
+                }
+              />
+            </Field>
+
+            <Field
+              label="Mot de passe"
+              htmlFor="register-password"
+              hint="Au moins 6 caractères"
+              error={fieldErrors.password ?? null}
+            >
+              <input
+                id="register-password"
+                type="password"
+                className="auth-card__input"
+                placeholder="6 caractères minimum"
+                autoComplete="new-password"
+                value={password}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  clearFieldError("password");
+                }}
+                aria-invalid={Boolean(fieldErrors.password)}
+                aria-describedby={
+                  fieldErrors.password ? "register-password-error" : "register-password-hint"
+                }
+              />
+            </Field>
+
+            <button type="submit" className="btn btn--primary auth-card__submit" disabled={pending}>
+              {pending ? "Inscription…" : "S'inscrire"}
+            </button>
+          </form>
+
+          <p className="auth-card__footer">
+            Déjà un compte ? <Link to="/login">Se connecter</Link>
+          </p>
+        </section>
+      </div>
     </Layout>
   );
 }

@@ -61,7 +61,7 @@ export function PostCard({ post, isMine }: PostCardProps) {
 
   return (
     <article className="post-card" aria-busy={deletePost.isPending}>
-      <PostHeader author={post.author} createdAt={post.createdAt} />
+      <PostHeader author={post.author} createdAt={post.createdAt} isMine={isMine} />
 
       {isEditing ? (
         <form className="post-edit" onSubmit={handleEditSubmit} noValidate>
