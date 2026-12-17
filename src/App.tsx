@@ -5,54 +5,33 @@ import { NewPostForm } from "./components/NewPostForm";
 import { Feed } from "./components/Feed";
 import { FeedToolbar } from "./components/FeedToolbar";
 import { WhoToFollow } from "./components/WhoToFollow";
-import { currentUser, posts as initialPosts, users } from "./data/seed";
+import { usePosts } from "./hooks/usePosts";
 import { filterPosts, sortPosts } from "./utils/feed";
-import type { Post, SortMode } from "./types";
+import type { SortMode, User } from "./types";
 
 function App() {
-  // L'état des posts vit ici : App est l'ancêtre commun du formulaire et du fil
-  const [posts, setPosts] = useState<Post[]>(initialPosts);
+  const { posts, loading, error } = usePosts();
   const [query, setQuery] = useState("");
   const [sortMode, setSortMode] = useState<SortMode>("recent");
   // Identifiants des comptes suivis : lu par le Header, modifié par les suggestions
   const [followingIds, setFollowingIds] = useState<string[]>([]);
 
-  // Valeur dérivée : la liste affichée est calculée, jamais stockée
+  // Valeurs dérivées des données du serveur : recalculées à chaque rendu, jamais stockées
   const visiblePosts = sortPosts(filterPosts(posts, query), sortMode);
-  // On ne se propose pas de se suivre soi-même
-  const suggestions = users.filter((u) => u.id !== currentUser.id);
 
-  function toggleLike(postId: string) {
-    setPosts((prev) =>
-      prev.map((p) =>
-        p.id === postId
-          ? { ...p, likedByMe: !p.likedByMe, likes: p.likes + (p.likedByMe ? -1 : 1) }
-          : p,
-      ),
-    );
+  // Suggestions dérivées des auteurs du fil (sans doublon et sans alice)
+  const authors = new Map<string, User>();
+  for (const post of posts) {
+    if (post.author.username !== "alice") {
+      authors.set(post.author.id, post.author);
+    }
   }
-
-  function deletePost(postId: string) {
-    setPosts((prev) => prev.filter((p) => p.id !== postId));
-  }
+  const suggestions = [...authors.values()];
 
   function toggleFollow(userId: string) {
     setFollowingIds((prev) =>
       prev.includes(userId) ? prev.filter((id) => id !== userId) : [...prev, userId],
     );
-  }
-
-  function handleCreate(content: string) {
-    const newPost: Post = {
-      id: crypto.randomUUID(),
-      author: currentUser,
-      content,
-      createdAt: new Date().toISOString(),
-      likes: 0,
-      likedByMe: false,
-      favoritedByMe: false,
-    };
-    setPosts((prev) => [newPost, ...prev]);
   }
 
   return (
@@ -66,20 +45,30 @@ function App() {
         />
       }
     >
-      <NewPostForm onCreate={handleCreate} />
-      <FeedToolbar
-        query={query}
-        onQueryChange={setQuery}
-        sortMode={sortMode}
-        onSortChange={setSortMode}
-      />
-      <Feed
-        posts={visiblePosts}
-        query={query}
-        currentUserId={currentUser.id}
-        onToggleLike={toggleLike}
-        onDelete={deletePost}
-      />
+      <NewPostForm onCreate={() => {}} />
+      {loading ? (
+        <p className="feed-status" aria-live="polite">Chargement…</p>
+      ) : error ? (
+        <p className="feed-status feed-status--error" role="alert">
+          Erreur : {error.message}
+        </p>
+      ) : (
+        <>
+          <FeedToolbar
+            query={query}
+            onQueryChange={setQuery}
+            sortMode={sortMode}
+            onSortChange={setSortMode}
+          />
+          <Feed
+            posts={visiblePosts}
+            query={query}
+            currentUserId=""
+            onToggleLike={() => {}}
+            onDelete={() => {}}
+          />
+        </>
+      )}
     </Layout>
   );
 }
