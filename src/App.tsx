@@ -6,20 +6,25 @@ import { Feed } from "./components/Feed";
 import { FeedToolbar } from "./components/FeedToolbar";
 import { WhoToFollow } from "./components/WhoToFollow";
 import { usePosts } from "./hooks/usePosts";
+import { useCreatePost } from "./hooks/useCreatePost";
+import { useToggleLike } from "./hooks/useToggleLike";
 import { filterPosts, sortPosts } from "./utils/feed";
 import type { SortMode, User } from "./types";
 
 function App() {
-  const { posts, loading, error } = usePosts();
+  // Données du serveur : gérées par le cache TanStack Query, jamais dans un useState
+  const { data: posts = [], isPending, error, refetch } = usePosts();
+  const createPost = useCreatePost();
+  const toggleLike = useToggleLike();
+
+  // États d'interface purement locaux
   const [query, setQuery] = useState("");
   const [sortMode, setSortMode] = useState<SortMode>("recent");
-  // Identifiants des comptes suivis : lu par le Header, modifié par les suggestions
   const [followingIds, setFollowingIds] = useState<string[]>([]);
 
-  // Valeurs dérivées des données du serveur : recalculées à chaque rendu, jamais stockées
+  // Valeurs dérivées : recalculées à chaque rendu, jamais stockées
   const visiblePosts = sortPosts(filterPosts(posts, query), sortMode);
 
-  // Suggestions dérivées des auteurs du fil (sans doublon et sans alice)
   const authors = new Map<string, User>();
   for (const post of posts) {
     if (post.author.username !== "alice") {
@@ -45,13 +50,20 @@ function App() {
         />
       }
     >
-      <NewPostForm onCreate={() => {}} />
-      {loading ? (
+      <NewPostForm
+        onCreate={(content) => createPost.mutateAsync(content)}
+        pending={createPost.isPending}
+        serverError={createPost.error?.message ?? null}
+      />
+      {isPending ? (
         <p className="feed-status" aria-live="polite">Chargement…</p>
       ) : error ? (
-        <p className="feed-status feed-status--error" role="alert">
-          Erreur : {error.message}
-        </p>
+        <div className="feed-status feed-status--error" role="alert">
+          <p>Impossible de charger le fil : {error.message}</p>
+          <button type="button" className="btn btn--outline btn--sm" onClick={() => refetch()}>
+            Réessayer
+          </button>
+        </div>
       ) : (
         <>
           <FeedToolbar
@@ -64,7 +76,7 @@ function App() {
             posts={visiblePosts}
             query={query}
             currentUserId=""
-            onToggleLike={() => {}}
+            onToggleLike={(postId) => toggleLike.mutate(postId)}
             onDelete={() => {}}
           />
         </>

@@ -5,10 +5,12 @@ import { Field } from "./Field";
 import "./NewPostForm.css";
 
 interface NewPostFormProps {
-  onCreate: (content: string) => void;
+  onCreate: (content: string) => Promise<unknown>;
+  pending?: boolean;
+  serverError?: string | null;
 }
 
-export function NewPostForm({ onCreate }: NewPostFormProps) {
+export function NewPostForm({ onCreate, pending = false, serverError = null }: NewPostFormProps) {
   const [content, setContent] = useState("");
   const [error, setError] = useState<string | null>(null);
 
@@ -21,21 +23,25 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
         ? "post-form__counter is-warning"
         : "post-form__counter";
 
+  const shownError = error ?? serverError;
+
   function handleChange(e: ChangeEvent<HTMLTextAreaElement>) {
     setContent(e.target.value);
-    setError(null); // l'utilisateur recommence à taper
+    if (error) setError(null); // l'utilisateur recommence à taper
   }
 
   // Logique de publication partagée par le bouton et le raccourci clavier
   function submit() {
+    if (pending) return; // évite un double envoi via Ctrl/Cmd + Entrée
     const res = PostSchema.safeParse({ content });
     if (!res.success) {
-      setError(res.error.issues[0].message);
+      setError(res.error.issues[0]?.message ?? "Contenu invalide");
       return;
     }
-    onCreate(res.data.content);
-    setContent("");
     setError(null);
+    onCreate(res.data.content)
+      .then(() => setContent("")) // on ne vide le champ qu'en cas de succès serveur
+      .catch(() => {}); // l'erreur serveur est remontée via serverError
   }
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -57,7 +63,7 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
         label="Votre message"
         htmlFor="new-post"
         hint={`${MAX_POST_LENGTH} caractères maximum`}
-        error={error}
+        error={shownError}
       >
         <textarea
           id="new-post"
@@ -67,8 +73,8 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
           value={content}
           onChange={handleChange}
           onKeyDown={handleKeyDown}
-          aria-invalid={error !== null}
-          aria-describedby={error ? "new-post-error" : "new-post-hint"}
+          aria-invalid={shownError !== null}
+          aria-describedby={shownError ? "new-post-error" : "new-post-hint"}
         />
       </Field>
       <div className="post-form__footer">
@@ -76,9 +82,9 @@ export function NewPostForm({ onCreate }: NewPostFormProps) {
         <button
           type="submit"
           className="btn btn--primary"
-          disabled={content.trim() === ""}
+          disabled={pending || content.trim() === ""}
         >
-          Poster
+          {pending ? "Envoi…" : "Poster"}
         </button>
       </div>
     </form>
