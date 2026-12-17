@@ -5,10 +5,21 @@
   border-radius: var(--radius-lg);
 }
 
-.suggestions__title {
+.suggestions__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
   margin-bottom: var(--space-2);
+}
+
+.suggestions__title {
   font-size: 16px;
   font-weight: 600;
+}
+
+.suggestions__count {
+  font-size: 13px;
+  color: var(--c-text-muted);
 }
 
 .suggestions__list {

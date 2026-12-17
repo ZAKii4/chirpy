@@ -14,6 +14,7 @@
   color: #ffffff;
   font-weight: 600;
   font-size: 20px;
+  text-decoration: none;
   flex: none;
 }
 
@@ -28,12 +29,27 @@
   color: var(--c-text-muted);
 }
 
-/* Compteur d'abonnements, poussé à droite de l'en-tête */
-.header__following {
+.header__nav {
   margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.header__user,
+.header__link {
   font-size: 14px;
+  font-weight: 500;
   color: var(--c-accent);
   background: var(--c-accent-soft);
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-pill);
+  text-decoration: none;
+  transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease);
+}
+
+.header__user:hover,
+.header__link:hover {
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
 }

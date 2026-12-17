@@ -11,7 +11,12 @@ interface WhoToFollowProps {
 export function WhoToFollow({ users, followingIds, onToggleFollow }: WhoToFollowProps) {
   return (
     <section className="suggestions" aria-labelledby="suggestions-title">
-      <h2 id="suggestions-title" className="suggestions__title">Qui suivre</h2>
+      <div className="suggestions__header">
+        <h2 id="suggestions-title" className="suggestions__title">Qui suivre</h2>
+        <span className="suggestions__count">
+          Vous suivez {followingIds.length} {followingIds.length <= 1 ? "compte" : "comptes"}
+        </span>
+      </div>
       <ul className="suggestions__list">
         {users.map((user) => (
           <WhoToFollowItem
